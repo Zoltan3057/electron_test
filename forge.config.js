@@ -4,6 +4,12 @@ const { FuseV1Options, FuseVersion } = require('@electron/fuses');
 module.exports = {
   packagerConfig: {
     asar: true,
+    // Ad-hoc sign macOS builds so arm64 binaries have a valid signature.
+    // Without an Apple Developer ID the app is not notarized; users may need
+    // to right-click -> Open, or run `xattr -cr <app>` after downloading.
+    osxSign: {
+      identity: '-',
+    },
   },
   rebuildConfig: {},
   makers: [
