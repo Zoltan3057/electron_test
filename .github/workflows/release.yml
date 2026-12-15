@@ -30,8 +30,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: 'Build macOS app (universal: Intel + Apple Silicon)'
-        run: npm run make -- --arch=universal
+      - name: 'Build macOS app (arm64 only)'
+        run: npm run make -- --arch=arm64
 
       - name: List build output
         run: find out/make -type f
